@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<p>{{ user.name }}<br>{{ user.email }}<br>Rol: {{ user.role.value }}</p>
+{% if user.role.value in ("admin", "org_admin") %}<p><a href="/app/users">Usuarios</a> | <a href="/app/audit">Auditoría</a></p>{% endif %}
+<p><a href="/app/tickets">Tickets</a></p>
+<form method="post" action="/app/logout"><button>Cerrar sesión</button></form>
+{% endblock %}

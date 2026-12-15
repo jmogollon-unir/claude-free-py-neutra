@@ -1,0 +1,61 @@
+[
+  {
+    "id": 1,
+    "organization_id": 1,
+    "creator_id": 4,
+    "assignee_id": 3,
+    "title": "Impresora sin conexión",
+    "description": "Impresora sin conexión: detalle de la incidencia.",
+    "priority": "high",
+    "status": "open",
+    "category": "hardware",
+    "tags": [
+      "impresora",
+      "red"
+    ],
+    "created_at": "2026-11-01T09:00:00"
+  },
+  {
+    "id": 2,
+    "organization_id": 1,
+    "creator_id": 4,
+    "assignee_id": null,
+    "title": "Error al iniciar sesión",
+    "description": "Error al iniciar sesión: detalle de la incidencia.",
+    "priority": "urgent",
+    "status": "in_progress",
+    "category": "acceso",
+    "tags": [
+      "login"
+    ],
+    "created_at": "2026-11-15T10:00:00"
+  },
+  {
+    "id": 3,
+    "organization_id": 1,
+    "creator_id": 3,
+    "assignee_id": 3,
+    "title": "Actualizar antivirus",
+    "description": "Actualizar antivirus: detalle de la incidencia.",
+    "priority": "low",
+    "status": "resolved",
+    "category": "software",
+    "tags": [],
+    "created_at": "2026-12-01T11:00:00"
+  },
+  {
+    "id": 4,
+    "organization_id": 2,
+    "creator_id": 5,
+    "assignee_id": null,
+    "title": "VPN caída",
+    "description": "VPN caída: detalle de la incidencia.",
+    "priority": "medium",
+    "status": "open",
+    "category": "red",
+    "tags": [
+      "red"
+    ],
+    "created_at": "2026-12-05T12:00:00"
+  }
+]

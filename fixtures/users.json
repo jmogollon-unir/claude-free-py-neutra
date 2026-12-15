@@ -1,0 +1,36 @@
+[
+  {
+    "email": "admin@example.com",
+    "name": "Ada Admin",
+    "role": "admin",
+    "password": "Demo1234!"
+  },
+  {
+    "email": "orgadmin@example.com",
+    "name": "Olga Organización",
+    "role": "org_admin",
+    "password": "Demo1234!",
+    "organization_id": 1
+  },
+  {
+    "email": "agente@example.com",
+    "name": "Andrés Agente",
+    "role": "agent",
+    "password": "Demo1234!",
+    "organization_id": 1
+  },
+  {
+    "email": "cliente@example.com",
+    "name": "Clara Cliente",
+    "role": "client",
+    "password": "Demo1234!",
+    "organization_id": 1
+  },
+  {
+    "email": "orgadmin2@example.com",
+    "name": "Omar Otra",
+    "role": "org_admin",
+    "password": "Demo1234!",
+    "organization_id": 2
+  }
+]

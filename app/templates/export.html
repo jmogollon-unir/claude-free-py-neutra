@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block width %}wide{% endblock %}
+{% block content %}
+{% if error %}<p class="msg" role="alert">{{ error }}</p>{% endif %}
+{% macro output(default) %}
+<label>Formato<select name="format"><option value="csv">CSV</option><option value="pdf">PDF</option><option value="zip">ZIP (CSV y PDF)</option></select></label>
+<label>Nombre del archivo (sin extensión)<input name="filename" value="{{ default }}" required maxlength="60" pattern="[A-Za-z0-9_\-][A-Za-z0-9 _\-]*"></label>
+{% endmacro %}
+<h2>Tickets</h2>
+<form class="filters" method="get" action="/app/export/tickets">
+{% include "_filters.html" %}
+{{ output("tickets") }}
+<button>Descargar tickets</button>
+</form>
+{% if report %}<h2>Informe mensual por agente</h2>
+<form class="filters" method="get" action="/app/export/report">
+<label>Mes<input name="month" type="month" required></label>
+{{ output("informe") }}
+<button>Descargar informe</button>
+</form>{% endif %}
+<p><a href="/app/tickets">Volver a los tickets</a></p>
+{% endblock %}

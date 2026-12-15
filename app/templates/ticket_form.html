@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+{% if error %}<p class="msg" role="alert">{{ error }}</p>{% endif %}
+{% if show_form %}<form method="post">
+{% if organizations %}<label>Organización<select name="organization_id">{% for o in organizations if o.active %}<option value="{{ o.id }}">{{ o.name }}</option>{% endfor %}</select></label>{% endif %}
+<label>Título<input name="title" required maxlength="150" value="{{ values.title }}"></label>
+<label>Descripción<textarea name="description" required rows="5" maxlength="5000">{{ values.description }}</textarea></label>
+<label>Categoría<input name="category" required maxlength="50" value="{{ values.category }}"></label>
+<label>Etiquetas (separadas por comas)<input name="tags" value="{{ values.tags }}"></label>
+<label>Prioridad<select name="priority">{% for p in priorities %}<option value="{{ p.value }}"{% if (values.priority or "medium") == p.value %} selected{% endif %}>{{ labels[p.value] }}</option>{% endfor %}</select></label>
+{% if staff %}
+<label>Estado<select name="status">{% for s in statuses %}<option value="{{ s.value }}"{% if values.status == s.value %} selected{% endif %}>{{ labels[s.value] }}</option>{% endfor %}</select></label>
+<label>Agente asignado<select name="assignee_id"><option value="">Sin asignar</option>
+{% if values.assignee_id and values.assignee_id|string not in agents|map(attribute="id")|map("string") %}<option value="{{ values.assignee_id }}" selected>Agente no disponible</option>{% endif %}
+{% for a in agents %}<option value="{{ a.id }}"{% if values.assignee_id|string == a.id|string %} selected{% endif %}>{{ a.name }}</option>{% endfor %}</select></label>
+{% endif %}
+<button>Guardar ticket</button>
+</form>{% endif %}
+<p><a href="/app/tickets">Volver a la lista</a></p>
+{% endblock %}

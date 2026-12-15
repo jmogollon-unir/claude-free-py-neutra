@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+{% if organizations %}<p>{% for o in organizations %}<a href="/app/users?org={{ o.id }}">{{ o.name }}</a> {% endfor %}</p>{% endif %}
+{% if notice %}<p class="msg" role="status">{{ notice }}</p>{% endif %}
+{% if error %}<p class="msg" role="alert">{{ error }}</p>{% endif %}
+{% if members %}<ul>
+{% for u in members %}<li>{{ u.name }} ({{ u.email }}): {{ u.role.value }}, {{ "activo" if u.active else "desactivado" }}</li>{% endfor %}
+</ul>{% elif not error %}<p>Sin usuarios todavía. Invita al primero.</p>{% endif %}
+{% if org_id and (members or not error) %}
+<h2>Invitar usuario</h2>
+<form method="post" action="/app/users?org={{ org_id }}">
+<label>Correo<input name="email" type="email" required></label>
+<label>Rol<select name="role"><option value="client">Cliente</option><option value="agent">Agente</option><option value="org_admin">Administrador</option></select></label>
+<button>Enviar invitación</button>
+</form>{% endif %}
+<p><a href="/app">Tu cuenta</a></p>
+{% endblock %}

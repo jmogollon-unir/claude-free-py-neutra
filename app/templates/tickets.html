@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block width %}wide{% endblock %}
+{% block content %}
+<p><a href="/app/tickets/new">Nuevo ticket</a> | <a href="/app/export">Exportar</a> | <a href="/app">Tu cuenta</a></p>
+{% if error %}<p class="msg" role="alert">{{ error }}</p>{% endif %}
+<form class="filters" method="get" action="/app/tickets">
+{% include "_filters.html" %}
+<button>Aplicar filtros</button>
+</form>
+<p>{{ total }} resultados. <a href="/app/tickets">Quitar filtros</a></p>
+{% if items %}<div class="scroll"><table>
+<tr><th>Id</th><th>Título</th><th>Estado</th><th>Prioridad</th><th>Categoría</th><th>Etiquetas</th><th>Creado (UTC)</th></tr>
+{% for t in items %}<tr><td>{{ t.id }}</td><td><a href="/app/tickets/{{ t.id }}/edit">{{ t.title }}</a></td><td>{{ labels[t.status.value] }}</td><td>{{ labels[t.priority.value] }}</td><td>{{ t.category }}</td><td>{{ t.tags|join(", ") }}</td><td>{{ t.created_at.strftime("%d/%m/%Y") }}</td></tr>{% endfor %}
+</table></div>{% elif not error %}<p>No hay tickets con estos criterios.</p>{% endif %}
+<p>{% if previous %}<a href="{{ previous }}">Anterior</a>{% endif %} {% if following %}<a href="{{ following }}">Siguiente</a>{% endif %}</p>
+{% endblock %}

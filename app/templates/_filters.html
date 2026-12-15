@@ -1,0 +1,7 @@
+<label>Buscar<input name="q" value="{{ params.q }}"></label>
+<label>Estado<select name="status"><option value="">Todos</option>{% for s in statuses %}<option value="{{ s.value }}"{% if params.status == s.value %} selected{% endif %}>{{ labels[s.value] }}</option>{% endfor %}</select></label>
+<label>Prioridad<select name="priority"><option value="">Todas</option>{% for p in priorities %}<option value="{{ p.value }}"{% if params.priority == p.value %} selected{% endif %}>{{ labels[p.value] }}</option>{% endfor %}</select></label>
+{% for name, text, type in [("category","Categoría","text"),("tag","Etiqueta","text"),("assignee_id","Id de agente","number"),("created_from","Desde","date"),("created_to","Hasta","date")] %}
+<label>{{ text }}<input name="{{ name }}" type="{{ type }}" value="{{ params[name] }}"></label>{% endfor %}
+<label>Ordenar por<select name="sort">{% for s in sorts %}<option{% if query.sort == s %} selected{% endif %}>{{ s }}</option>{% endfor %}</select></label>
+<label>Sentido<select name="dir"><option value="desc">Descendente</option><option value="asc"{% if query.dir == "asc" %} selected{% endif %}>Ascendente</option></select></label>

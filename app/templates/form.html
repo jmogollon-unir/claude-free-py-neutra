@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+{% if notice %}<p class="msg" role="status">{{ notice }}</p>{% endif %}
+{% if error %}<p class="msg" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="/app/{{ page }}">
+{% for name, label, type in fields %}
+<label>{{ label }}<input name="{{ name }}" type="{{ type }}" required{% if type != "password" %} value="{{ values.get(name, '') }}"{% endif %}></label>
+{% endfor %}
+<button>{{ title }}</button>
+</form>
+<p><a href="/app/login">Iniciar sesión</a> | <a href="/app/register">Crear cuenta</a> | <a href="/app/recover">Olvidé mi contraseña</a></p>
+{% endblock %}

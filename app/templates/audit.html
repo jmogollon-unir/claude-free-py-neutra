@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block width %}wide{% endblock %}
+{% block content %}
+{% if error %}<p class="msg" role="alert">{{ error }}</p>{% endif %}
+<form class="filters" method="get" action="/app/audit">
+<label>Acción exacta<input name="action" value="{{ params.action }}" placeholder="ticket.create"></label>
+<label>Id de usuario<input name="user_id" type="number" min="1" value="{{ params.user_id }}"></label>
+<button>Aplicar filtros</button>
+</form>
+<p>{{ total }} registros. <a href="/app/audit">Quitar filtros</a> | <a href="/app">Tu cuenta</a></p>
+{% if items %}<div class="scroll"><table>
+<tr><th>Fecha (UTC)</th><th>Usuario</th><th>Acción</th><th>Objeto</th><th>Datos del cambio</th></tr>
+{% for e in items %}<tr><td>{{ e.created_at.strftime("%d/%m/%Y %H:%M:%S") }}</td><td>{{ e.actor_email or "Sin sesión" }}</td><td>{{ e.action }}</td><td>{{ e.entity or "" }} {{ e.entity_id or "" }}</td><td>{{ e.data|tojson if e.data else "" }}</td></tr>{% endfor %}
+</table></div>{% endif %}
+<p>{% if previous %}<a href="{{ previous }}">Anterior</a>{% endif %} {% if following %}<a href="{{ following }}">Siguiente</a>{% endif %}</p>
+{% endblock %}
